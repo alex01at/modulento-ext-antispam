@@ -1,0 +1,65 @@
+{% extends '@admin/layout.twig' %}
+
+{% block title %}{{ trans('antispam.admin.title') }} – {{ site_name }}{% endblock %}
+
+{% block admin %}
+{% include '@admin/_page_header.twig' with {heading: trans('antispam.admin.title')} only %}
+
+<section class="card-box">
+    <p>{{ trans('antispam.admin.intro') }}</p>
+    <p class="muted">{{ trans('antispam.admin.active', {challenge: trans('antispam.admin.challenge.' ~ active_challenge)}) }}</p>
+
+    {% if not cookie_addon_installed %}
+        <p class="flash flash-error" role="status">{{ trans('antispam.admin.no_cookie_addon') }}</p>
+    {% endif %}
+    {% if not encryption_available %}
+        <p class="flash flash-error" role="status">{{ trans('antispam.admin.no_encryption') }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ url('/admin/antispam/settings') }}" class="stack-form wide">
+        {{ csrf_field() }}
+        <label for="challenge">{{ trans('antispam.admin.challenge.title') }}</label>
+        <select id="challenge" name="challenge">
+            <option value="math" {{ challenge == 'math' ? 'selected' }}>{{ trans('antispam.admin.challenge.math') }}</option>
+            {% for provider in providers %}
+                <option value="{{ provider.id }}" {{ challenge == provider.id ? 'selected' }}>{{ trans('antispam.admin.challenge.' ~ provider.id) }}</option>
+            {% endfor %}
+        </select>
+
+        {% for provider in providers %}
+            <fieldset>
+                <legend>{{ trans('antispam.admin.challenge.' ~ provider.id) }}</legend>
+                <label for="{{ provider.id }}_site_key">{{ trans('antispam.admin.provider.site_key') }}</label>
+                <input id="{{ provider.id }}_site_key" name="{{ provider.id }}_site_key" type="text" value="{{ provider.site_key }}" autocomplete="off">
+
+                <label for="{{ provider.id }}_secret_key">{{ trans('antispam.admin.provider.secret_key') }}</label>
+                <input id="{{ provider.id }}_secret_key" name="{{ provider.id }}_secret_key" type="password" autocomplete="off"
+                       placeholder="{{ provider.secret_hint ? trans('antispam.admin.provider.secret_hint', {hint: provider.secret_hint}) : '' }}">
+
+                <p class="muted">
+                    {{ trans(provider.configured ? 'antispam.admin.provider.configured' : 'antispam.admin.provider.not_configured') }}
+                    ·
+                    {{ trans(provider.consent_granted ? 'antispam.admin.provider.consent_granted' : 'antispam.admin.provider.consent_missing') }}
+                </p>
+            </fieldset>
+        {% endfor %}
+
+        <div class="button-row">
+            <button type="submit">{{ trans('antispam.admin.save') }}</button>
+        </div>
+    </form>
+</section>
+
+<section class="card-box">
+    <h2>{{ trans('antispam.admin.domains.title') }}</h2>
+    <p>{{ trans('antispam.admin.domains.intro', {count: seed_count}) }}</p>
+    <form method="post" action="{{ url('/admin/antispam/domains') }}" class="stack-form wide">
+        {{ csrf_field() }}
+        <label for="domains">{{ trans('antispam.admin.domains.field') }}</label>
+        <textarea id="domains" name="domains" rows="10" maxlength="20000" spellcheck="false">{{ custom_domains }}</textarea>
+        <div class="button-row">
+            <button type="submit">{{ trans('antispam.admin.save') }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

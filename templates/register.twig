@@ -1,0 +1,15 @@
+{# Included on the registration form, see Registrar::registrationSection().
+   "challenge_type" picks the branch below; ChallengeResolver::resolve() in
+   Extension.php is the one place that decides it - the same call decides
+   what the registration guard verifies, so this markup and that check can
+   never drift apart. Without a configured provider, or without cookie
+   consent for it, resolve() never returns an ExternalChallenge, so the
+   "else" branch (and the external script it loads) is never reached at
+   all - not just hidden with CSS. #}
+{% if challenge_type == 'math' %}
+    <label for="antispam_math_answer">{{ trans('antispam.register.math.label', {a: math_a, b: math_b}) }}</label>
+    <input id="antispam_math_answer" name="antispam_math_answer" type="text" inputmode="numeric" autocomplete="off" required>
+{% else %}
+    <div class="{{ widget_class }}" data-sitekey="{{ site_key }}"></div>
+    <script src="{{ script_url }}" async defer></script>
+{% endif %}
