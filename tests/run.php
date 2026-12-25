@@ -432,6 +432,8 @@ $math = new MathChallenge();
 $vars = $math->render($app3);
 check('MathChallenge::render(): names a challenge type and two one-digit operands', $vars['challenge_type'] === 'math' && $vars['math_a'] >= 1 && $vars['math_a'] <= 9 && $vars['math_b'] >= 1 && $vars['math_b'] <= 9);
 check('MathChallenge::verify(): the right answer verifies', $math->verify(['antispam_math_answer' => (string) ($vars['math_a'] + $vars['math_b'])], $app3));
+check('MathChallenge::verify(): the same answer does not count a second time', !$math->verify(['antispam_math_answer' => (string) ($vars['math_a'] + $vars['math_b'])], $app3));
+$vars = $math->render($app3);
 check('MathChallenge::verify(): a wrong answer does not', !$math->verify(['antispam_math_answer' => (string) ($vars['math_a'] + $vars['math_b'] + 1)], $app3));
 check('MathChallenge::verify(): a non-numeric answer does not', !$math->verify(['antispam_math_answer' => 'not a number'], $app3));
 check('MathChallenge::verify(): no answer at all does not', !$math->verify([], $app3));

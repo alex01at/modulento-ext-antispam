@@ -45,6 +45,8 @@ final class MathChallenge implements Challenge
     public function verify(array $input, App $app): bool
     {
         $expected = Session::get(self::SESSION_KEY);
+        // Good for one attempt: the same sum must not open the door twice.
+        Session::remove(self::SESSION_KEY);
         $given = trim((string) ($input['antispam_math_answer'] ?? ''));
 
         return $expected !== null && $given !== '' && is_numeric($given) && (int) $given === (int) $expected;

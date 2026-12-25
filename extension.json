@@ -1,7 +1,7 @@
 {
     "id": "antispam",
     "name": "Anti-Spam",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "api": 1,
     "type": "addon",
     "namespace": "Modulento\\Antispam"
