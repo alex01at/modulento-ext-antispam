@@ -80,7 +80,7 @@ $pdo->exec("CREATE TABLE extension (id TEXT PRIMARY KEY, version TEXT, enabled I
 $pdo->exec("INSERT INTO extension VALUES ('antispam', '0', 1, '2026-01-01 00:00:00')");
 $pdo->exec("CREATE TABLE account (id INTEGER PRIMARY KEY, email TEXT UNIQUE, display_name TEXT, password_hash TEXT, status TEXT DEFAULT 'active',
     status_note TEXT, identity_status TEXT NOT NULL DEFAULT 'none', identity_note TEXT, identity_decided_at TEXT, identity_decided_by INTEGER,
-    email_verified_at TEXT, terms_accepted_at TEXT, locale TEXT DEFAULT 'de', created_at TEXT, last_login_at TEXT)");
+    email_verified_at TEXT, terms_accepted_at TEXT, locale TEXT DEFAULT 'de', created_at TEXT, last_login_at TEXT, demo_mode INTEGER NOT NULL DEFAULT 0)");
 $pdo->exec("CREATE TABLE account_token (id INTEGER PRIMARY KEY, account_id INTEGER REFERENCES account (id) ON DELETE CASCADE,
     purpose TEXT, token_hash TEXT UNIQUE, payload TEXT, expires_at TEXT, created_at TEXT)");
 $pdo->exec('CREATE TABLE account_preference (account_id INTEGER REFERENCES account (id) ON DELETE CASCADE, name TEXT, value TEXT, PRIMARY KEY (account_id, name))');
@@ -190,7 +190,7 @@ $app->extensions->loadEnabled($app);
 check('extension: the core loads it as an addon', isset($app->extensions->loaded()['antispam']) && $app->extensions->loaded()['antispam']->type === 'addon');
 check('extension: a permission is declared', array_key_exists('antispam.manage', $app->permissions()));
 check('extension: an admin menu entry is announced, in the "people" group', in_array(
-    ['label_key' => 'antispam.admin.menu', 'path' => '/admin/antispam', 'permission' => 'antispam.manage', 'group' => 'people'],
+    ['label_key' => 'antispam.admin.menu', 'path' => '/admin/antispam', 'permission' => 'antispam.manage', 'group' => 'people', 'icon' => null],
     $app->adminMenu(),
     true
 ));
