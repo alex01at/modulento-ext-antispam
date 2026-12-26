@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'antispam.permission.manage' => 'Manage Anti-Spam',
     'antispam.admin.menu' => 'Anti-Spam',
+    'antispam.admin.card' => 'Protection against fake sign-ups',
 
     'antispam.admin.title' => 'Anti-Spam',
     'antispam.admin.intro' => 'Protection against fake registrations: a blocklist for disposable e-mail addresses and a security challenge on the registration form.',

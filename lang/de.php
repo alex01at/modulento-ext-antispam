@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'antispam.permission.manage' => 'Anti-Spam verwalten',
     'antispam.admin.menu' => 'Anti-Spam',
+    'antispam.admin.card' => 'Schutz vor falschen Registrierungen',
 
     'antispam.admin.title' => 'Anti-Spam',
     'antispam.admin.intro' => 'Schutz gegen gefälschte Registrierungen: eine Sperrliste für Wegwerf-E-Mail-Adressen und eine Sicherheitsabfrage auf dem Registrierungsformular.',

@@ -50,6 +50,10 @@ final class Extension implements ExtensionContract
         });
 
         $registrar->adminMenu('antispam.admin.menu', '/admin/antispam', self::PERMISSION, 'people');
+        // The line on the admin dashboard's card; a core before 1.2.0 has no cards.
+        if (method_exists($registrar, 'adminDashboardCard')) {
+            $registrar->adminDashboardCard('/admin/antispam', 'antispam.admin.card');
+        }
 
         // Declared whether or not an operator ever turns the matching
         // provider on, and whether or not the cookie-consent addon is even
