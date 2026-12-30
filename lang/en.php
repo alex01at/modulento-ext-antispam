@@ -10,7 +10,7 @@ return [
     'antispam.admin.title' => 'Anti-Spam',
     'antispam.admin.intro' => 'Protection against fake registrations: a blocklist for disposable e-mail addresses and a security challenge on the registration form.',
     'antispam.admin.active' => 'Currently active: {challenge}.',
-    'antispam.admin.no_cookie_addon' => 'The cookie-consent addon is not installed. An external provider cannot be loaded because of this - the built-in math challenge always applies.',
+    'antispam.admin.no_cookie_addon' => 'The cookie consent extension is not installed. An external provider cannot be loaded because of this - the built-in math challenge always applies.',
     'antispam.admin.no_encryption' => 'Encryption is not available on this server (the sodium PHP extension is missing). An external provider\'s secret key cannot be stored - the built-in math challenge applies.',
     'antispam.admin.save' => 'Save',
 

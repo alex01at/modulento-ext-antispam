@@ -10,7 +10,7 @@ return [
     'antispam.admin.title' => 'Anti-Spam',
     'antispam.admin.intro' => 'Schutz gegen gefälschte Registrierungen: eine Sperrliste für Wegwerf-E-Mail-Adressen und eine Sicherheitsabfrage auf dem Registrierungsformular.',
     'antispam.admin.active' => 'Derzeit aktiv: {challenge}.',
-    'antispam.admin.no_cookie_addon' => 'Das Cookie-Consent-Addon ist nicht installiert. Ein externer Anbieter kann deshalb nicht geladen werden - es gilt immer die eingebaute Rechenaufgabe.',
+    'antispam.admin.no_cookie_addon' => 'Die Erweiterung „Cookie-Consent“ ist nicht installiert. Ein externer Anbieter kann deshalb nicht geladen werden - es gilt immer die eingebaute Rechenaufgabe.',
     'antispam.admin.no_encryption' => 'Verschlüsselung ist auf diesem Server nicht verfügbar (PHP-Erweiterung sodium fehlt). Secret Keys externer Anbieter können nicht gespeichert werden - es gilt die eingebaute Rechenaufgabe.',
     'antispam.admin.save' => 'Speichern',
 

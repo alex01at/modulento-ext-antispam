@@ -297,7 +297,7 @@ $pdo->exec("INSERT INTO account_role VALUES (1, 1)");
 $r = $get('/admin/antispam', 1);
 check('admin page: renders for an account with antispam.manage', $r['status'] === 200 && str_contains($r['body'], 'Anti-Spam'));
 check('admin page: the active challenge is reported as the math challenge by default', str_contains($r['body'], 'Derzeit aktiv: Rechenaufgabe'));
-check('admin page: warns that the cookie-consent addon is not installed', str_contains($r['body'], 'Cookie-Consent-Addon ist nicht installiert'));
+check('admin page: warns that the cookie-consent extension is not installed', str_contains($r['body'], 'Die Erweiterung „Cookie-Consent“ ist nicht installiert'));
 
 // --- Admin settings persist and are enforced: switching to an external provider -----
 $r = $post('/admin/antispam/settings', [
